@@ -101,6 +101,7 @@ export const ClientNotificationDialog = ({
             <Input
               type="number"
               inputMode="numeric"
+              aria-label={t("keyVerification.request.placeholder")}
               value={securityNumber}
               onChange={(e) => setSecurityNumber(e.target.value)}
               placeholder={t("keyVerification.request.placeholder")}

@@ -396,7 +396,7 @@
     },
     "request": {
       "title": "Key Verification",
-      "description": "Enter the security number shown on {{name}}'s device:",
+      "description": "Ask the person using {{name}} to share the one-time security number shown in their Mesh app's verification prompt. Enter that number here, not a public, private, or admin key.",
       "placeholder": "Security number",
       "submit": "Submit"
     },
