@@ -23,6 +23,7 @@
   },
   "lastConnectedAt": "Last connected: {{date}}",
   "neverConnected": "Never connected",
+  "previouslyConnected": "Previously connected",
   "default": "Default",
   "button": {
     "addConnection": "Add Connection",

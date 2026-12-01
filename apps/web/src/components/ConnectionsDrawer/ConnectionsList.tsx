@@ -448,7 +448,7 @@ function ConnectionCard({
               {t("diagnostics.download", { ns: "common" })}
             </Button>
           </div>
-        ) : connection.lastConnectedAt ? (
+        ) : connection.lastConnectedAt !== undefined ? (
           <p>
             {t("lastConnectedAt", { date: "" })}{" "}
             <TimeAgo
@@ -457,7 +457,13 @@ function ConnectionCard({
             />
           </p>
         ) : (
-          <p>{t("neverConnected")}</p>
+          <p>
+            {t(
+              connection.nodeNum === undefined
+                ? "neverConnected"
+                : "previouslyConnected",
+            )}
+          </p>
         )}
       </div>
 

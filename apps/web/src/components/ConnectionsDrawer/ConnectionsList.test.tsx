@@ -73,6 +73,20 @@ const openDeleteStrip = (name: string) => {
 const strip = (name: string) =>
   within(row(name)).queryByText(`Delete ${name}?`);
 
+it("distinguishes older connections without a timestamp from unused profiles", () => {
+  connectionsMock.connections = [
+    { ...http(1, "Alpha"), nodeNum: 1 },
+    http(2, "Bravo"),
+    { ...http(3, "Charlie"), nodeNum: 3, lastConnectedAt: 1 },
+  ];
+
+  render(<ConnectionsList />);
+
+  expect(within(row("Alpha")).getByText("Previously connected")).toBeVisible();
+  expect(within(row("Bravo")).getByText("Never connected")).toBeVisible();
+  expect(within(row("Charlie")).getByText("Last connected:")).toBeVisible();
+});
+
 describe("ConnectionsList inline delete", () => {
   beforeEach(() => {
     connectionsMock.connections = [
