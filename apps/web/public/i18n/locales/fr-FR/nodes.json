@@ -44,10 +44,13 @@
       "macAddress": "Adresse MAC"
     },
     "connectionStatus": {
-      "direct": "Direk",
+      "direct": "Direct",
       "away": "distant",
       "viaMqtt": ", via MQTT"
     }
+  },
+  "value": {
+    "direct": "Direct"
   },
   "actions": {
     "added": "Ajouté",
