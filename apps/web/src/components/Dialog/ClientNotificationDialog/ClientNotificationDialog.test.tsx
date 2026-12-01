@@ -28,7 +28,7 @@ it("asks for the peer's one-time number instead of a key", () => {
   render(<ClientNotificationDialog open onOpenChange={vi.fn()} />);
 
   expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
-    /Remote Radio.*one-time security number.*not a public, private, or admin key/,
+    /Remote Radio.*one-time security number.*Meshtastic app or on their radio's screen.*not a public, private, or admin key/,
   );
   const submit = screen.getByRole("button", { name: "Submit" });
   expect(submit).toBeDisabled();
