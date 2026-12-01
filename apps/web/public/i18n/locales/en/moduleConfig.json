@@ -13,6 +13,7 @@
     "tabStoreAndForward": "Store & Forward",
     "tabTelemetry": "Telemetry",
     "tabRemoteHardware": "Remote Hardware",
+    "tabTrafficManagement": "Traffic Management",
     "tabTak": "TAK",
     "tabMeshBeacon": "Mesh Beacon"
   },
@@ -640,6 +641,29 @@
       "remove": "Remove target"
     }
   },
+  "trafficManagement": {
+    "description": "Filter repeated position reports and limit packet traffic.",
+    "positionMinIntervalSecs": {
+      "label": "Minimum position interval",
+      "description": "Drop repeated position updates from the same node within this interval. Set to 0 to disable suppression."
+    },
+    "nodeinfoDirectResponseMaxHops": {
+      "label": "Direct NodeInfo maximum hops",
+      "description": "Only answer NodeInfo requests from cached data within this hop distance, subject to the radio's role. Set to 0 to disable."
+    },
+    "rateLimitWindowSecs": {
+      "label": "Rate-limit window",
+      "description": "Count packets per node over this interval. Rate limiting requires both this window and the packet limit to be greater than 0."
+    },
+    "rateLimitMaxPackets": {
+      "label": "Rate-limit maximum packets",
+      "description": "Maximum packets one node may send in a rate-limit window. Set to 0 to disable rate limiting."
+    },
+    "unknownPacketThreshold": {
+      "label": "Unknown packet threshold",
+      "description": "Limit unknown or undecryptable packets from one node. Set to 0 to disable this filter."
+    }
+  },
   "summary": {
     "mqtt": "Bridge the mesh to an MQTT server over the internet.",
     "serial": "Send and receive messages over a serial port.",
@@ -654,6 +678,7 @@
     "ambientLighting": "Control an RGB LED on supported hardware.",
     "detectionSensor": "Send an alert when a sensor pin changes.",
     "paxcounter": "Count nearby Wi-Fi and Bluetooth devices.",
+    "trafficManagement": "Filter repeated position reports and limit packet traffic.",
     "tak": "Settings for ATAK and other TAK clients.",
     "meshBeacon": "Hear and send invitations that let nearby radios join a channel."
   }

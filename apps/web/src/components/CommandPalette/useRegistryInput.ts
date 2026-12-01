@@ -13,9 +13,8 @@ import {
 import { useChannels, useUnreadByKey } from "@core/kmp/hooks";
 import { Protobuf } from "@core/protobuf.ts";
 import { useDeviceStore } from "@core/stores";
-import { isModuleExcluded } from "@core/utils/excludedModules.ts";
 import { visibleDeviceTabs } from "@pages/Settings/DeviceConfig.tsx";
-import { MODULE_TABS } from "@pages/Settings/ModuleConfig.tsx";
+import { supportedModuleTabs } from "@pages/Settings/ModuleConfig.tsx";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -34,6 +33,7 @@ export function useRegistryInput(now: number): RegistryInput {
   // Immer replaces the map on every device change.
   const deviceMap = useDeviceStore((s) => s.devices);
   const { metadata, excludedModules } = useDeviceCapabilities();
+  const firmwareVersion = metadata?.firmwareVersion;
   const managed = useLocalRadioManaged();
 
   const nodes = useMemo(
@@ -79,9 +79,8 @@ export function useRegistryInput(now: number): RegistryInput {
 
   const deviceTabs = useMemo(() => visibleDeviceTabs(metadata), [metadata]);
   const moduleTabs = useMemo(
-    () =>
-      MODULE_TABS.filter((tab) => !isModuleExcluded(excludedModules, tab.key)),
-    [excludedModules],
+    () => supportedModuleTabs(excludedModules, firmwareVersion),
+    [excludedModules, firmwareVersion],
   );
 
   return useMemo(

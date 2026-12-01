@@ -13,6 +13,7 @@ import { Serial } from "@components/PageComponents/ModuleConfig/Serial.tsx";
 import { StoreForward } from "@components/PageComponents/ModuleConfig/StoreForward.tsx";
 import { Tak } from "@components/PageComponents/ModuleConfig/Tak.tsx";
 import { Telemetry } from "@components/PageComponents/ModuleConfig/Telemetry.tsx";
+import { TrafficManagement } from "@components/PageComponents/ModuleConfig/TrafficManagement.tsx";
 import { SettingsCard } from "@components/Settings/SettingsCard.tsx";
 import { SettingRow } from "@components/UI/SettingRow.tsx";
 import { useDeviceCapabilities } from "@core/hooks/useDeviceCapabilities.ts";
@@ -30,6 +31,7 @@ import { useRemoteSettings } from "@core/settings/remoteContext.ts";
 import { REMOTE_HIDDEN_MODULES } from "@core/settings/registry.ts";
 import { useDevice } from "@core/stores";
 import { isModuleExcluded } from "@core/utils/excludedModules.ts";
+import { firmwareAtLeast } from "@core/utils/firmware.ts";
 import { useNavigate } from "@tanstack/react-router";
 import { type ComponentType, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -46,6 +48,7 @@ export type ModuleTab = {
   key: ModuleConfigSection;
   labelKey: string;
   element: ComponentType<ConfigProps>;
+  minimumFirmware?: string;
 };
 
 /**
@@ -94,9 +97,27 @@ export const MODULE_TABS: ModuleTab[] = [
     element: DetectionSensor,
   },
   { key: "paxcounter", labelKey: "page.tabPaxcounter", element: Paxcounter },
+  {
+    key: "trafficManagement",
+    labelKey: "page.tabTrafficManagement",
+    element: TrafficManagement,
+    minimumFirmware: "2.8.1",
+  },
   { key: "tak", labelKey: "page.tabTak", element: Tak },
   { key: "meshBeacon", labelKey: "page.tabMeshBeacon", element: MeshBeacon },
 ];
+
+export function supportedModuleTabs(
+  excludedModules: number,
+  firmwareVersion: string | undefined,
+): ModuleTab[] {
+  return MODULE_TABS.filter(
+    (tab) =>
+      !isModuleExcluded(excludedModules, tab.key) &&
+      (tab.minimumFirmware === undefined ||
+        firmwareAtLeast(firmwareVersion ?? "", tab.minimumFirmware)),
+  );
+}
 
 const TAK_ROLES: Protobuf.Config.Config_DeviceConfig_Role[] = [
   Protobuf.Config.Config_DeviceConfig_Role.TAK,
@@ -108,7 +129,9 @@ export function useVisibleModules(): ModuleTab[] {
   const editor = useConfigEditor();
   const radio = useSignal(editor?.radio ?? NO_RADIO);
   const { getEffectiveConfig } = useDevice();
-  const { excludedModules, supportsFirmware28 } = useDeviceCapabilities();
+  const { excludedModules, supportsFirmware28, metadata } =
+    useDeviceCapabilities();
+  const firmwareVersion = metadata?.firmwareVersion;
   const remote = useRemoteSettings() !== undefined;
 
   // Staged role first, so TAK appears as soon as the role is set.
@@ -120,13 +143,12 @@ export function useVisibleModules(): ModuleTab[] {
   // Hide the modules this firmware build was compiled without.
   return useMemo(
     () =>
-      MODULE_TABS.filter(
+      supportedModuleTabs(excludedModules, firmwareVersion).filter(
         (tab) =>
-          !isModuleExcluded(excludedModules, tab.key) &&
           (tab.key !== "tak" || showTak) &&
           !(remote && REMOTE_HIDDEN_MODULES.has(tab.key)),
       ),
-    [excludedModules, showTak, remote],
+    [excludedModules, firmwareVersion, showTak, remote],
   );
 }
 
